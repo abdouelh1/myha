@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .form-input { @apply w-full rounded-xl border border-forest/15 bg-paper px-4 py-3 text-sm font-normal outline-none transition placeholder:text-ink/35 focus:border-forest focus:bg-white focus:ring-4 focus:ring-mint/60; }
+}
+
+:root { color-scheme: light; --font-inter: Arial, Helvetica, sans-serif; --font-manrope: "Arial", Helvetica, sans-serif; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #f8f8f4; color: #16241e; font-family: var(--font-inter), sans-serif; }
+button, input, textarea, select { font: inherit; }
+::selection { background: #c5f36b; color: #16241e; }
+
+.app-shell { min-height: 100vh; }
+.eyebrow { letter-spacing: .15em; text-transform: uppercase; }
+.grid-paper {
+  background-image: linear-gradient(rgba(22,61,45,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(22,61,45,.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.noise { position: relative; isolation: isolate; }
+.noise::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .16;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+}
+.prose-document h2 { margin: 1.5rem 0 .45rem; color: #163d2d; font-weight: 750; }
+.prose-document p { margin: .35rem 0; line-height: 1.65; }
+.prose-document ul { margin: .4rem 0 .7rem; padding-left: 1.3rem; list-style: disc; }
+.prose-document li { margin: .2rem 0; line-height: 1.55; }
